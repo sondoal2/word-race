@@ -3,13 +3,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;600&family=IBM+Plex+Sans+Hebrew:wght@300;400;600&family=Reem+Kufi:wght@600;700&family=IBM+Plex+Sans:wght@300;600&display=swap">
 <style>
-/* Lumen language: white paper, ink, one red. Square corners, ink rules, grain on the red block. Single light theme by choice. */
+/* Lumen language: white paper, ink, one red. Square corners, ink rules, grain on the red block. Night = black paper, same red. */
 :root{
   color-scheme:light;
-  --paper:#FFFFFF; --ink:#111111; --red:#E30613; --grey:#9A9A9A; --soft:#E6E6E6; --fix:#F0F0F0; --mute:#666666;
+  --paper:#FFFFFF; --ink:#111111; --red:#E30613; --grey:#9A9A9A; --soft:#E6E6E6; --fix:#F0F0F0; --mute:#666666; --idle:#111111;
   --body:"IBM Plex Sans Arabic","IBM Plex Sans Hebrew","IBM Plex Sans",system-ui,sans-serif;
   --num:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;
 }
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#0D0D0D;--ink:#F2F2F2;--red:#F0141E;--grey:#6E6E6E;--soft:#262626;--fix:#1A1A1A;--mute:#9A9A9A;--idle:#1E1E1E;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0D0D0D;--ink:#F2F2F2;--red:#F0141E;--grey:#6E6E6E;--soft:#262626;--fix:#1A1A1A;--mute:#9A9A9A;--idle:#1E1E1E;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
 body{background:var(--paper);color:var(--ink);font-family:var(--body);font-weight:300;font-size:15px;line-height:1.55;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:22px 64px}
@@ -32,7 +34,7 @@ svg.i{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 .me{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--mute)}
 .me button{border:1px solid var(--ink);background:none;padding:3px 12px;font-size:13px}
 .me button.on.s{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
-.me button.on.a{background:var(--ink);color:#fff;font-weight:600}
+.me button.on.a{background:var(--ink);color:var(--paper);font-weight:600}
 
 /* scoreboard */
 .board{display:grid;grid-template-columns:1fr 1fr;gap:0;border-bottom:1px solid var(--ink)}
@@ -63,8 +65,8 @@ svg.i{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 .today .acts button{border:1.5px solid #fff;background:none;color:#fff;padding:7px 14px;font-size:13px;display:inline-flex;gap:7px;align-items:center}
 .today .acts button:hover{background:#fff;color:var(--red)}
 .today .acts button.main{background:#fff;color:var(--red);font-weight:600}
-.today .acts button.main:hover{background:var(--ink);border-color:var(--ink);color:#fff}
-.today.idle{background:var(--ink)}
+.today .acts button.main:hover{background:#111;border-color:#111;color:#fff}
+.today.idle{background:var(--idle)}
 .today .note{color:#fff;opacity:.8}
 .ltr{direction:ltr;text-align:left;unicode-bidi:isolate}
 .rtl{direction:rtl;text-align:right;unicode-bidi:isolate}
@@ -74,16 +76,16 @@ svg.i{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 .sec h2 small{font-size:12px;font-weight:400;color:var(--mute)}
 .note{font-size:12px;color:var(--mute)}
 .btn{border:1px solid var(--ink);background:none;padding:7px 14px;font-size:13px;display:inline-flex;gap:7px;align-items:center}
-.btn:hover{background:var(--ink);color:#fff}
-.btn.main{background:var(--ink);color:#fff;font-weight:600}
-.btn.main:hover{background:var(--red);border-color:var(--red)}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.main{background:var(--ink);color:var(--paper);font-weight:600}
+.btn.main:hover{background:var(--red);border-color:var(--red);color:#fff}
 .acts{display:flex;flex-wrap:wrap;gap:8px}
 
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--ink);margin-top:12px}
 .opts button{border:none;border-bottom:1px solid var(--soft);background:none;padding:13px 4px;text-align:start;font-size:15px}
 .opts button:nth-child(odd){border-inline-end:1px solid var(--soft)}
 .opts button:hover:not([disabled]){background:var(--fix)}
-.opts button.ok{background:var(--ink);color:#fff;font-weight:600}
+.opts button.ok{background:var(--ink);color:var(--paper);font-weight:600}
 .opts button.bad{background:var(--red);color:#fff}
 .reveal{margin-top:10px;font-size:15px}
 
@@ -98,7 +100,7 @@ svg.i{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 .item .mid{font-size:14px}
 .item .r{display:flex;gap:6px;align-items:center}
 .ic{border:1px solid var(--ink);background:none;width:34px;height:34px;display:grid;place-items:center}
-.ic:hover{background:var(--ink);color:#fff}
+.ic:hover{background:var(--ink);color:var(--paper)}
 .ic svg.i{width:15px;height:15px}
 .mk{display:flex;gap:4px;margin-inline-end:6px}
 .mk i{width:11px;height:11px;border:1.5px solid var(--soft)}
@@ -108,7 +110,16 @@ svg.i{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 .add{display:grid;grid-template-columns:1fr 1fr 1fr auto auto;gap:14px;align-items:end}
 .add input,.add select{border:none;border-bottom:1px solid var(--ink);background:none;padding:7px 0;color:var(--ink);min-width:0}
 .empty{padding:22px 0;color:var(--mute)}
-.toast{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;font-weight:600;max-width:90vw}
+.theme{border:1px solid var(--ink);background:none;width:32px;height:32px;display:grid;place-items:center}
+.theme:hover{background:var(--ink);color:var(--paper)}
+.rules{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:0;border-top:1px solid var(--ink)}
+.rule{padding:14px 16px 16px 0;border-bottom:1px solid var(--soft);display:flex;flex-direction:column;gap:6px;min-width:0}
+.rule h4{font-size:15px;font-weight:600;display:flex;gap:8px;align-items:baseline}
+.rule h4 span{font-size:11px;color:var(--red);font-weight:600}
+.rule p{font-size:13px;color:var(--mute)}
+.rule .ex{font-size:14px;display:flex;flex-wrap:wrap;gap:6px 14px}
+.rule .ex b{font-weight:600}
+.toast{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 18px;font-weight:600;max-width:90vw}
 @media (max-width:620px){
   .pl+.pl{padding-inline-start:12px} .pl:first-child{padding-inline-end:12px}
   .pl .xp{font-size:30px} .pl .nm{font-size:18px}
@@ -128,10 +139,13 @@ svg.i{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stro
       <h1>سباق الكلمات</h1>
       <div class="meta"><span>Deutsch</span><span class="sep"></span><span>עברית</span><span class="sep"></span><span id="dateMeta"></span></div>
     </div>
-    <nav class="tabs" id="langSeg">
-      <button data-lang="de">ألماني</button>
-      <button data-lang="he">عبري</button>
-    </nav>
+    <div style="display:flex;gap:18px;align-items:center">
+      <nav class="tabs" id="langSeg">
+        <button data-lang="de">ألماني</button>
+        <button data-lang="he">عبري</button>
+      </nav>
+      <button class="theme" id="themeBtn" aria-label="ليلي / نهاري"></button>
+    </div>
   </header>
   <div class="me" id="me"></div>
   <div class="board" id="board"><div class="pl"><div class="note">جاري تحميل النقاط…</div></div></div>
@@ -141,6 +155,10 @@ svg.i{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stro
     <h2>القاموس <small id="count"></small></h2>
     <div class="tools" id="tools"></div>
     <div class="list" id="list"><div class="empty">جاري تحميل القاموس…</div></div>
+  </section>
+  <section class="sec" id="rulesSec">
+    <h2>القواعد <small>من الكلمات اللي تعرفينها</small></h2>
+    <div class="rules" id="rules"></div>
   </section>
   <section class="sec">
     <h2>أضيفي كلمة</h2>
@@ -156,13 +174,17 @@ svg.i{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 </div>
 
 <script>
-const SEED_WORDS = [{"id": "de01", "lang": "de", "w": "Danke", "say": "دانكه", "mean": "شكرًا", "lvl": 1, "at": 1}, {"id": "de02", "lang": "de", "w": "Bitte", "say": "بِته", "mean": "من فضلك / العفو", "lvl": 1, "at": 2}, {"id": "de03", "lang": "de", "w": "Hallo", "say": "هالو", "mean": "مرحبا", "lvl": 1, "at": 3}, {"id": "de04", "lang": "de", "w": "Tschüss", "say": "تشوس", "mean": "باي", "lvl": 1, "at": 4}, {"id": "de05", "lang": "de", "w": "Ja", "say": "يا", "mean": "نعم", "lvl": 1, "at": 5}, {"id": "de06", "lang": "de", "w": "Nein", "say": "ناين", "mean": "لا", "lvl": 1, "at": 6}, {"id": "de07", "lang": "de", "w": "Gut", "say": "غوت", "mean": "كويس", "lvl": 1, "at": 7}, {"id": "de08", "lang": "de", "w": "Haus", "say": "هاوس", "mean": "بيت", "lvl": 1, "at": 8}, {"id": "de09", "lang": "de", "w": "Wasser", "say": "فاسر", "mean": "ماء", "lvl": 1, "at": 9}, {"id": "de19", "lang": "de", "w": "lecker", "say": "لِكا", "mean": "لذيذ", "lvl": 1, "at": 9.5}, {"id": "de10", "lang": "de", "w": "Ich bin", "say": "إش بِن", "mean": "أنا (أكون)", "lvl": 2, "at": 10}, {"id": "de11", "lang": "de", "w": "Studentin", "say": "شتودِنتين", "mean": "طالبة", "lvl": 2, "at": 11}, {"id": "de12", "lang": "de", "w": "Freundin", "say": "فرويندين", "mean": "صاحبة", "lvl": 2, "at": 12}, {"id": "de13", "lang": "de", "w": "Sprache", "say": "شبراخه", "mean": "لغة", "lvl": 2, "at": 13}, {"id": "de14", "lang": "de", "w": "Architektur", "say": "أرشيتِكتور", "mean": "عمارة", "lvl": 2, "at": 14}, {"id": "de15", "lang": "de", "w": "Ich bin Studentin.", "say": "إش بِن شتودِنتين", "mean": "أنا طالبة", "lvl": 3, "at": 15}, {"id": "de16", "lang": "de", "w": "Wie heißt du?", "say": "في هايست دو؟", "mean": "شو اسمك؟", "lvl": 3, "at": 16}, {"id": "de17", "lang": "de", "w": "Ich heiße …", "say": "إش هايسه …", "mean": "اسمي …", "lvl": 3, "at": 17}, {"id": "de18", "lang": "de", "w": "Wie geht's?", "say": "في غيتس؟", "mean": "كيفك؟", "lvl": 3, "at": 18}, {"id": "de20", "lang": "de", "w": "Das ist lecker!", "say": "داس إست لِكا", "mean": "هذا لذيذ!", "lvl": 3, "at": 19}, {"id": "he01", "lang": "he", "w": "תודה", "say": "تودا", "mean": "شكرًا", "lvl": 1, "at": 1}, {"id": "he02", "lang": "he", "w": "בבקשה", "say": "بِفَكاشا", "mean": "من فضلك / العفو", "lvl": 1, "at": 2}, {"id": "he03", "lang": "he", "w": "שלום", "say": "شالوم", "mean": "مرحبا / سلام", "lvl": 1, "at": 3}, {"id": "he04", "lang": "he", "w": "כן", "say": "كين", "mean": "نعم", "lvl": 1, "at": 4}, {"id": "he05", "lang": "he", "w": "לא", "say": "لو", "mean": "لا", "lvl": 1, "at": 5}, {"id": "he06", "lang": "he", "w": "טוב", "say": "توف", "mean": "كويس", "lvl": 1, "at": 6}, {"id": "he07", "lang": "he", "w": "בית", "say": "بايت", "mean": "بيت", "lvl": 1, "at": 7}, {"id": "he08", "lang": "he", "w": "מים", "say": "مايم", "mean": "ماء", "lvl": 1, "at": 8}, {"id": "he09", "lang": "he", "w": "אני", "say": "أني", "mean": "أنا", "lvl": 2, "at": 9}, {"id": "he10", "lang": "he", "w": "סטודנטית", "say": "ستودِنتيت", "mean": "طالبة", "lvl": 2, "at": 10}, {"id": "he11", "lang": "he", "w": "חברה", "say": "حَفيرا", "mean": "صاحبة", "lvl": 2, "at": 11}, {"id": "he12", "lang": "he", "w": "שפה", "say": "سافا", "mean": "لغة", "lvl": 2, "at": 12}, {"id": "he13", "lang": "he", "w": "אדריכלות", "say": "أدريخالوت", "mean": "عمارة", "lvl": 2, "at": 13}, {"id": "he14", "lang": "he", "w": "אני סטודנטית.", "say": "أني ستودِنتيت", "mean": "أنا طالبة", "lvl": 3, "at": 14}, {"id": "he15", "lang": "he", "w": "מה שלומך?", "say": "ما شلومِخ؟", "mean": "كيفك؟ (لبنت)", "lvl": 3, "at": 15}, {"id": "he16", "lang": "he", "w": "איך קוראים לך?", "say": "إيخ كورئيم لاخ؟", "mean": "شو اسمك؟ (لبنت)", "lvl": 3, "at": 16}, {"id": "he17", "lang": "he", "w": "קוראים לי …", "say": "كورئيم لي …", "mean": "اسمي …", "lvl": 3, "at": 17}];
+const SEED_WORDS = [{"id": "de01", "lang": "de", "w": "Danke", "say": "دانكه", "mean": "شكرًا", "lvl": 1, "at": 1}, {"id": "de02", "lang": "de", "w": "Bitte", "say": "بِته", "mean": "من فضلك / العفو", "lvl": 1, "at": 2}, {"id": "de03", "lang": "de", "w": "Hallo", "say": "هالو", "mean": "مرحبا", "lvl": 1, "at": 3}, {"id": "de04", "lang": "de", "w": "Tschüss", "say": "تشوس", "mean": "باي", "lvl": 1, "at": 3}, {"id": "de05", "lang": "de", "w": "Ja", "say": "يا", "mean": "نعم", "lvl": 1, "at": 5}, {"id": "de06", "lang": "de", "w": "Nein", "say": "ناين", "mean": "لا", "lvl": 1, "at": 6}, {"id": "de07", "lang": "de", "w": "Gut", "say": "غوت", "mean": "كويس", "lvl": 1, "at": 7}, {"id": "de21", "lang": "de", "w": "Ich komme aus Palästina.", "say": "إش كومه أوس باليستينا", "mean": "أنا من فلسطين", "lvl": 3, "at": 7}, {"id": "de08", "lang": "de", "w": "Haus", "say": "هاوس", "mean": "بيت", "lvl": 1, "at": 8}, {"id": "de09", "lang": "de", "w": "Wasser", "say": "فاسر", "mean": "ماء", "lvl": 1, "at": 9}, {"id": "de19", "lang": "de", "w": "lecker", "say": "لِكا", "mean": "لذيذ", "lvl": 1, "at": 4}, {"id": "de10", "lang": "de", "w": "Ich bin", "say": "إش بِن", "mean": "أنا (أكون)", "lvl": 2, "at": 5}, {"id": "de11", "lang": "de", "w": "Studentin", "say": "شتودِنتين", "mean": "طالبة", "lvl": 2, "at": 6}, {"id": "de12", "lang": "de", "w": "Freundin", "say": "فرويندين", "mean": "صاحبة", "lvl": 2, "at": 12}, {"id": "de13", "lang": "de", "w": "Sprache", "say": "شبراخه", "mean": "لغة", "lvl": 2, "at": 13}, {"id": "de14", "lang": "de", "w": "Architektur", "say": "أرشيتِكتور", "mean": "عمارة", "lvl": 2, "at": 14}, {"id": "de15", "lang": "de", "w": "Ich bin Studentin.", "say": "إش بِن شتودِنتين", "mean": "أنا طالبة", "lvl": 3, "at": 15}, {"id": "de16", "lang": "de", "w": "Wie heißt du?", "say": "في هايست دو؟", "mean": "شو اسمك؟", "lvl": 3, "at": 16}, {"id": "de17", "lang": "de", "w": "Ich heiße …", "say": "إش هايسه …", "mean": "اسمي …", "lvl": 3, "at": 17}, {"id": "de18", "lang": "de", "w": "Wie geht's?", "say": "في غيتس؟", "mean": "كيفك؟", "lvl": 3, "at": 18}, {"id": "de20", "lang": "de", "w": "Das ist lecker!", "say": "داس إست لِكا", "mean": "هذا لذيذ!", "lvl": 3, "at": 19}, {"id": "he01", "lang": "he", "w": "תודה", "say": "تودا", "mean": "شكرًا", "lvl": 1, "at": 1}, {"id": "he02", "lang": "he", "w": "בבקשה", "say": "بِفَكاشا", "mean": "من فضلك / العفو", "lvl": 1, "at": 2}, {"id": "he03", "lang": "he", "w": "שלום", "say": "شالوم", "mean": "مرحبا / سلام", "lvl": 1, "at": 3}, {"id": "he04", "lang": "he", "w": "כן", "say": "كين", "mean": "نعم", "lvl": 1, "at": 4}, {"id": "he05", "lang": "he", "w": "לא", "say": "لو", "mean": "لا", "lvl": 1, "at": 5}, {"id": "he06", "lang": "he", "w": "טוב", "say": "توف", "mean": "كويس", "lvl": 1, "at": 6}, {"id": "he07", "lang": "he", "w": "בית", "say": "بايت", "mean": "بيت", "lvl": 1, "at": 7}, {"id": "he08", "lang": "he", "w": "מים", "say": "مايم", "mean": "ماء", "lvl": 1, "at": 8}, {"id": "he09", "lang": "he", "w": "אני", "say": "أني", "mean": "أنا", "lvl": 2, "at": 9}, {"id": "he10", "lang": "he", "w": "סטודנטית", "say": "ستودِنتيت", "mean": "طالبة", "lvl": 2, "at": 10}, {"id": "he11", "lang": "he", "w": "חברה", "say": "حَفيرا", "mean": "صاحبة", "lvl": 2, "at": 11}, {"id": "he12", "lang": "he", "w": "שפה", "say": "سافا", "mean": "لغة", "lvl": 2, "at": 12}, {"id": "he13", "lang": "he", "w": "אדריכלות", "say": "أدريخالوت", "mean": "عمارة", "lvl": 2, "at": 13}, {"id": "he14", "lang": "he", "w": "אני סטודנטית.", "say": "أني ستودِنتيت", "mean": "أنا طالبة", "lvl": 3, "at": 14}, {"id": "he15", "lang": "he", "w": "מה שלומך?", "say": "ما شلومِخ؟", "mean": "كيفك؟ (لبنت)", "lvl": 3, "at": 15}, {"id": "he16", "lang": "he", "w": "איך קוראים לך?", "say": "إيخ كورئيم لاخ؟", "mean": "شو اسمك؟ (لبنت)", "lvl": 3, "at": 16}, {"id": "he17", "lang": "he", "w": "קוראים לי …", "say": "كورئيم لي …", "mean": "اسمي …", "lvl": 3, "at": 17}];
+const RULES = [{"lang": "de", "title": "‎-in = مؤنث", "tag": "قاعدة", "text": "تضيفين ‎-in لآخر الكلمة فتصير مؤنث، بالضبط مثل ـית بالعبري: סטודנט ← סטודנטית.", "ex": [["Student", "طالب"], ["Studentin", "طالبة"], ["Freund → Freundin", "صاحب ← صاحبة"]], "words": ["de11"]}, {"lang": "de", "title": "bin = أكون", "tag": "قاعدة", "text": "الفعل sein (يكون) شاذ: مع ich يصير bin. مثل I am بالإنجليزي.", "ex": [["Ich bin Studentin.", "أنا طالبة"]], "words": ["de10"]}, {"lang": "de", "title": "ich + فعل ينتهي بـ ‎-e", "tag": "قاعدة", "text": "لما تتكلمين عن نفسك، الفعل بعد ich ينتهي غالبًا بـ ‎-e. والـ bin استثناء.", "ex": [["ich komme", "أنا آتي"], ["ich heiße", "اسمي"]], "words": ["de21"]}, {"lang": "de", "title": "aus = من (البلد)", "tag": "قاعدة", "text": "Ich komme aus + اسم البلد = أنا من…", "ex": [["Ich komme aus Palästina.", "أنا من فلسطين"], ["aus Deutschland", "من ألمانيا"]], "words": ["de21"]}, {"lang": "de", "title": "Danke ↔ Bitte", "tag": "استعمال", "text": "Bitte معناها «من فضلك»، وهي كمان الرد على Danke بمعنى «العفو».", "ex": [["Danke! – Bitte!", "شكرًا! – العفو!"]], "words": ["de01", "de02"]}, {"lang": "de", "title": "St / Sp بأول الكلمة = شت / شب", "tag": "نطق", "text": "الـ S قبل t أو p بأول الكلمة تنلفظ «ش».", "ex": [["Studentin", "شتودِنتين"], ["Sprache", "شبراخه"]], "words": ["de11"]}, {"lang": "de", "title": "‎-er بالآخر = «ـا»", "tag": "نطق", "text": "الـ r بآخر الكلمة ما تنلفظ كاملة، تصير «ـا» خفيفة. وبعض الناس يطلعونها من الحلق فتسمعينها «غ».", "ex": [["lecker", "لِكا"]], "words": ["de19"]}, {"lang": "de", "title": "ch بعد i و e ناعمة", "tag": "نطق", "text": "صوت بين «ش» و«هـ»، مو «خ». بعد a و o و u تصير خشنة مثل «خ».", "ex": [["ich", "إش"], ["Buch", "بوخ"]], "words": ["de10"]}, {"lang": "de", "title": "ü و Tsch", "tag": "نطق", "text": "ü: قولي «إي» وشفايفك مدورة كأنك تقولين «و». وTsch = «تش».", "ex": [["Tschüss", "تشوس"]], "words": ["de04"]}, {"lang": "de", "title": "ä = «إ» مفتوحة", "tag": "نطق", "text": "النقطتين فوق a تخليها قريبة من «إ».", "ex": [["Palästina", "باليستينا"]], "words": ["de21"]}, {"lang": "he", "title": "ـית = مؤنث", "tag": "قاعدة", "text": "تضيفين ـית لآخر الكلمة فتصير مؤنث، مثل ‎-in بالألماني.", "ex": [["סטודנט", "طالب"], ["סטודנטית", "طالبة"]], "words": ["he10"]}];
+const KNOWN = {"de01": "2026-11-19", "de10": "2026-11-19", "de11": "2026-11-19", "de02": "2026-11-21", "de19": "2026-11-22", "de04": "2026-11-23", "de21": "2026-11-23"};
 const P = {
   vol:'<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/>',
   slow:'<circle cx="12" cy="13" r="8"/><path d="M12 13V9"/><path d="M10 2h4"/>',
   rep:'<path d="M17 3l3 3-3 3"/><path d="M4 11V9a3 3 0 0 1 3-3h13"/><path d="M7 21l-3-3 3-3"/><path d="M20 13v2a3 3 0 0 1-3 3H4"/>',
   check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
-  next:'<path d="M15 6l-6 6 6 6"/>'
+  next:'<path d="M15 6l-6 6 6 6"/>',
+  moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'
 };
 const ico = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
 const LV = [0,50,120,220,350,500,700,950,1250,1600,2000];
@@ -175,6 +197,10 @@ const today = () => { const d=new Date(); return d.getFullYear()+"-"+String(d.ge
 const dayShift = (s,n) => { const d=new Date(s+"T12:00:00"); d.setDate(d.getDate()+n); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
 function toast(t){ const el=document.createElement("div"); el.className="toast"; el.textContent=t; document.body.appendChild(el); setTimeout(()=>el.remove(),2600); }
 $("dateMeta").textContent = new Date().toLocaleDateString("ar",{weekday:"long",day:"numeric",month:"long"});
+function isDark(){ const t=document.documentElement.dataset.theme; return t ? t==="dark" : matchMedia("(prefers-color-scheme: dark)").matches; }
+function paintTheme(){ $("themeBtn").innerHTML = ico(isDark()?"sun":"moon"); }
+(function(){ const t=ls.get("theme"); if(t) document.documentElement.dataset.theme=t; paintTheme(); })();
+$("themeBtn").onclick = ()=>{ const t=isDark()?"light":"dark"; document.documentElement.dataset.theme=t; ls.set("theme",t); paintTheme(); };
 
 /* ---------- sound: recorded neural voice (Katja / Hila); browser voice only for words without a recording ---------- */
 const HAS_AUDIO = new Set(SEED_WORDS.map(w=>w.id));
@@ -209,6 +235,8 @@ function play(w, slow, times){
 
 /* ---------- data helpers ---------- */
 const langWords = () => (S.words||[]).filter(w=>w.lang===S.lang);
+const knownIds = () => { const k=new Set(); Object.values(S.players||{}).forEach(p=>Object.keys(p.learned||{}).forEach(id=>k.add(id))); return k; };
+const knownWords = () => { const k=knownIds(); return langWords().filter(w=>k.has(w.id)); };
 function stats(p){
   const learned = p.learned||{}; const ids = Object.keys(learned).filter(id=>(S.words||[]).some(w=>w.id===id));
   const xp = ids.length*10 + (p.quiz||0)*5;
@@ -239,7 +267,13 @@ function render(){
         <div class="stats"><span><b>${s.streak}</b> يوم ورا بعض</span><span>DE <b>${s.byLang.de}</b></span><span>HE <b>${s.byLang.he}</b></span>${s.todayDone?'<span><b>✓</b> اليوم</span>':""}</div>
       </div>`).join("");
   }
-  renderToday(); renderQuiz(); renderList();
+  renderToday(); renderQuiz(); renderList(); renderRules();
+}
+function renderRules(){
+  const k=knownIds(), byId=id=>(S.words||[]).find(w=>w.id===id);
+  const rs=RULES.filter(r=>r.lang===S.lang && r.words.some(id=>k.has(id)));
+  $("rulesSec").hidden = !rs.length;
+  $("rules").innerHTML = rs.map(r=>`<div class="rule"><h4>${esc(r.title)}${r.tag?`<span>${esc(r.tag)}</span>`:""}</h4><p>${esc(r.text)}</p><div class="ex">${r.ex.map(e=>`<span><b class="${S.lang==="de"?"ltr":"rtl"}">${esc(e[0])}</b> ${esc(e[1])}</span>`).join("")}</div>${r.words.filter(id=>byId(id)).length?`<div class="acts">${r.words.filter(id=>byId(id)).map(id=>`<button class="ic" data-say="${esc(id)}" aria-label="اسمعي ${esc(byId(id).w)}">${ico("vol")}</button>`).join("")}</div>`:""}</div>`).join("");
 }
 function renderToday(){
   const el=$("today");
@@ -265,11 +299,11 @@ function renderToday(){
     </div>`;
 }
 function renderQuiz(){
-  const el=$("quiz"), ws=langWords();
+  const el=$("quiz"), ws=knownWords();
   if(!S.words){ el.innerHTML=""; return; }
   const q=S.quiz;
   const head = `<h2>اختبار السمع <small>${q&&q.lang===S.lang?`صح ${q.right} من ${q.total}`:"كل جواب صح = 5 نقاط"}</small></h2>`;
-  if(ws.length<4){ el.innerHTML=head+'<div class="note">يحتاج 4 كلمات على الأقل بهاللغة.</div>'; return; }
+  if(ws.length<4){ el.innerHTML=head+'<div class="note">يشتغل لما تتعلمين 4 كلمات بهاللغة.</div>'; return; }
   if(!q || q.lang!==S.lang){ el.innerHTML=`${head}<p class="note" style="margin-bottom:12px">تسمعين كلمة بدون ما تشوفينها، وتختارين معناها.</p><div class="acts"><button class="btn main" data-quiz="start">${ico("vol")}ابدئي</button></div>`; return; }
   const w=ws.find(x=>x.id===q.id); if(!w){ S.quiz=null; return renderQuiz(); }
   el.innerHTML = `${head}
@@ -281,9 +315,9 @@ function renderList(){
   const el=$("list");
   $("tools").innerHTML = ["all","1","2","3"].map(l=>`<button class="chip ${S.lvl===l?"on":""}" data-lvl="${l}">${l==="all"?"الكل":"مستوى "+l}</button>`).join("") + `<input class="search" id="search" placeholder="دوري كلمة…" value="${esc(S.q)}">`;
   if(!S.words){ el.innerHTML='<div class="empty">جاري تحميل القاموس…</div>'; return; }
-  $("count").textContent = langWords().length+" كلمة";
+  $("count").textContent = knownWords().length+" كلمة تعرفونها";
   const q=S.q.trim().toLowerCase();
-  const ws=sorted(langWords().filter(w=>S.lvl==="all"||String(w.lvl)===S.lvl).filter(w=>!q||[w.w,w.say,w.mean].join(" ").toLowerCase().includes(q)));
+  const ws=sorted(knownWords().filter(w=>S.lvl==="all"||String(w.lvl)===S.lvl).filter(w=>!q||[w.w,w.say,w.mean].join(" ").toLowerCase().includes(q)));
   const ps = S.players ? Object.values(S.players).sort((a,b)=>b.id.localeCompare(a.id)) : [];
   el.innerHTML = ws.length ? ws.map(w=>`
     <div class="item">
@@ -294,7 +328,7 @@ function renderList(){
         <button class="ic" data-say="${esc(w.id)}" aria-label="اسمعي">${ico("vol")}</button>
         <button class="ic" data-slow="${esc(w.id)}" aria-label="ببطء">${ico("slow")}</button>
       </div>
-    </div>`).join("") : `<div class="empty">${langWords().length?"ما في كلمات تطابق البحث.":"القاموس فاضي. أضيفي أول كلمة تحت."}</div>`;
+    </div>`).join("") : `<div class="empty">${knownWords().length?"ما في كلمات تطابق البحث.":"لسا ما تعلمتوا كلمات بهاللغة. ابدئي من كلمة اليوم فوق."}</div>`;
 }
 
 /* ---------- actions ---------- */
@@ -304,7 +338,7 @@ async function writeMe(patch){
   catch(e){ toast(e&&e.code==="invalid_argument" ? "ما انحفظ: لازم تكوني مضافة كمحررة على الصفحة" : "ما انحفظ، جربي مرة ثانية"); return false; }
 }
 function newQuiz(prev){
-  const ws=langWords(); const w=ws[Math.floor(Math.random()*ws.length)];
+  const ws=knownWords(); const w=ws[Math.floor(Math.random()*ws.length)];
   const others=ws.filter(x=>x.id!==w.id&&x.mean!==w.mean).sort(()=>Math.random()-.5).slice(0,3).map(x=>x.id);
   S.quiz={lang:S.lang,id:w.id,opts:[w.id,...others].sort(()=>Math.random()-.5),picked:null,right:prev?prev.right:0,total:prev?prev.total:0};
   play(w);
@@ -342,11 +376,11 @@ $("addForm").addEventListener("submit", async e=>{
 
 /* ---------- this-device mode (GitHub / desktop): same API, saved in this browser ---------- */
 function localDb(){
-  let st=null; try{ st=JSON.parse(localStorage.getItem("race2")); }catch(e){}
-  if(!st) st={players:{ sondos:{name:"سندس",color:"s",learned:{},quiz:0}, ayda:{name:"عايدة",color:"a",learned:{},quiz:0} }, words:{}};
+  let st=null; try{ st=JSON.parse(localStorage.getItem("race3")); }catch(e){}
+  if(!st) st={players:{ sondos:{name:"سندس",color:"s",learned:{...KNOWN},quiz:0}, ayda:{name:"عايدة",color:"a",learned:{...KNOWN},quiz:0} }, words:{}};
   SEED_WORDS.forEach(w=>{ if(!st.words[w.id]){ const {id,...rest}=w; st.words[id]=rest; } });
   const subs={words:[],players:[]};
-  const save=()=>{ try{ localStorage.setItem("race2",JSON.stringify(st)); }catch(e){} };
+  const save=()=>{ try{ localStorage.setItem("race3",JSON.stringify(st)); }catch(e){} };
   const snap=col=>({docs:Object.entries(st[col]).map(([id,d])=>({id,data:()=>d})),metadata:{fromCache:false}});
   const fire=col=>subs[col].forEach(f=>f(snap(col)));
   const merge=(a,b)=>{ for(const k in b){ if(b[k]&&typeof b[k]==="object"&&!Array.isArray(b[k])){ a[k]=merge(a[k]||{},b[k]); } else a[k]=b[k]; } return a; };
