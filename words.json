@@ -1,4 +1,5 @@
 [
+{"id": "de22", "lang": "de", "w": "Guten Morgen!", "say": "غوتن مورغن", "mean": "صباح الخير", "lvl": 1, "at": 0.5},
 {"id": "de01", "lang": "de", "w": "Danke", "say": "دانكه", "mean": "شكرًا", "lvl": 1, "at": 1},
 {"id": "de02", "lang": "de", "w": "Bitte", "say": "بِته", "mean": "من فضلك / العفو", "lvl": 1, "at": 2},
 {"id": "de03", "lang": "de", "w": "Hallo", "say": "هالو", "mean": "مرحبا", "lvl": 1, "at": 3},
@@ -18,7 +19,7 @@
 {"id": "de15", "lang": "de", "w": "Ich bin Studentin.", "say": "إش بِن شتودِنتين", "mean": "أنا طالبة", "lvl": 3, "at": 15},
 {"id": "de16", "lang": "de", "w": "Wie heißt du?", "say": "في هايست دو؟", "mean": "شو اسمك؟", "lvl": 3, "at": 16},
 {"id": "de17", "lang": "de", "w": "Ich heiße …", "say": "إش هايسه …", "mean": "اسمي …", "lvl": 3, "at": 17},
-{"id": "de18", "lang": "de", "w": "Wie geht's?", "say": "في غيتس؟", "mean": "كيفك؟", "lvl": 3, "at": 18},
+{"id": "de18", "lang": "de", "w": "Wie geht's?", "say": "في غيتس؟", "mean": "كيفك؟", "lvl": 1, "at": 0.6},
 {"id": "de20", "lang": "de", "w": "Das ist lecker!", "say": "داس إست لِكا", "mean": "هذا لذيذ!", "lvl": 3, "at": 19},
 {"id": "he01", "lang": "he", "w": "תודה", "say": "تودا", "mean": "شكرًا", "lvl": 1, "at": 1},
 {"id": "he02", "lang": "he", "w": "בבקשה", "say": "بِفَكاشا", "mean": "من فضلك / العفو", "lvl": 1, "at": 2},
