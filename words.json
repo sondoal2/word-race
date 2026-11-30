@@ -1,4 +1,5 @@
 [
+{"id": "de23", "lang": "de", "w": "Bäcker", "say": "بِكا", "mean": "خباز", "lvl": 1, "at": 0.7},
 {"id": "de22", "lang": "de", "w": "Guten Morgen!", "say": "غوتن مورغن", "mean": "صباح الخير", "lvl": 1, "at": 0.5},
 {"id": "de01", "lang": "de", "w": "Danke", "say": "دانكه", "mean": "شكرًا", "lvl": 1, "at": 1},
 {"id": "de02", "lang": "de", "w": "Bitte", "say": "بِته", "mean": "من فضلك / العفو", "lvl": 1, "at": 2},
