@@ -211,13 +211,15 @@ let cur = null;
 function browserVoice(lang){
   if(!("speechSynthesis" in window)) return null;
   const vs = speechSynthesis.getVoices().filter(v=>{ const l=v.lang.toLowerCase().replace("_","-"); return lang==="de"? l.startsWith("de-de") : (l.startsWith("he")||l.startsWith("iw")); });
-  const sc = v => (/katja|hila/i.test(v.name)?20:0)+(/conrad|avri/i.test(v.name)?10:0)+(/natural|online|neural/i.test(v.name)?3:0)-(/multilingual/i.test(v.name)?30:0);
-  return vs.sort((a,b)=>sc(b)-sc(a))[0]||null;
+  // only Microsoft's natural German/Hebrew voices — never Google, never multilingual
+  const ok = vs.filter(v=>!/google|multilingual/i.test(v.name) && /katja|conrad|amala|killian|seraphina|florian|hila|avri|natural|online|neural/i.test(v.name));
+  const sc = v => (/katja|hila/i.test(v.name)?20:0)+(/conrad|avri/i.test(v.name)?10:0);
+  return ok.sort((a,b)=>sc(b)-sc(a))[0]||null;
 }
 function synth(w, rate, times){
-  if(!("speechSynthesis" in window)){ toast("ما في صوت لهالكلمة بهالمتصفح"); return; }
-  speechSynthesis.cancel();
   const v = browserVoice(w.lang);
+  if(!v){ toast("هالكلمة لسا ما انسجلت بالصوت الألماني. قولي لـ Claude يسجلها"); return; }
+  speechSynthesis.cancel();
   for(let i=0;i<times;i++){ const u=new SpeechSynthesisUtterance(w.w.replace(/…/g,"")); u.lang=LOCALE[w.lang]; if(v) u.voice=v; u.rate=rate; speechSynthesis.speak(u); }
 }
 function play(w, slow, times){
